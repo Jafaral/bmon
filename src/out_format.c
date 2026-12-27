@@ -88,11 +88,11 @@ static char *get_token(struct element_group *g, struct element *e,
 			return buf;
 		} else if (!strcasecmp(n, "rxusage")) {
 			snprintf(buf, len, "%2.0f",
-				e->e_rx_usage == FLT_MAX ? e->e_rx_usage : 0.0f);
+				e->e_rx_usage != FLT_MAX ? e->e_rx_usage : 0.0f);
 			return buf;
 		} else if (!strcasecmp(n, "txusage")) {
 			snprintf(buf, len, "%2.0f",
-				e->e_tx_usage == FLT_MAX ? e->e_tx_usage : 0.0f);
+				e->e_tx_usage != FLT_MAX ? e->e_tx_usage : 0.0f);
 			return buf;
 		} else if (!strcasecmp(n, "haschilds")) {
 			snprintf(buf, len, "%u",
