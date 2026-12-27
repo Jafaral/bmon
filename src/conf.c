@@ -664,8 +664,10 @@ void set_unit_exp(const char *name)
 
 unsigned int get_lifecycles(void)
 {
-	return (unsigned int)
-		(cfg_getfloat(cfg, "lifetime") / cfg_getfloat(cfg, "read_interval"));
+	double n = cfg_getfloat(cfg, "lifetime") / cfg_getfloat(cfg, "read_interval");
+
+	/* Elements expire before they are drawn if they live for one read only */
+	return n < 2.0 ? 2 : (unsigned int) n;
 }
 
 static void __exit conf_shutdown(void)
