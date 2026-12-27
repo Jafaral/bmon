@@ -49,6 +49,22 @@ static void __group_foreach_element(struct element_group *g,
 	}
 }
 
+static void __group_foreach_element_post(struct element_group *g,
+					 struct list_head *list,
+					 void (*cb)(struct element_group *,
+						    struct element *, void *),
+					 void *arg)
+{
+	struct element *e, *n;
+
+	list_for_each_entry_safe(e, n, list, e_list) {
+		if (!list_empty(&e->e_childs))
+			__group_foreach_element_post(g, &e->e_childs, cb, arg);
+
+		cb(g, e, arg);
+	}
+}
+
 void group_foreach_element(struct element_group *g,
 			   void (*cb)(struct element_group *,
 				      struct element *, void *),
@@ -189,7 +205,11 @@ void reset_update_flags(void)
 
 void free_unused_elements(void)
 {
-	group_foreach_recursive(&element_check_if_dead, NULL);
+	struct element_group *g, *n;
+
+	list_for_each_entry_safe(g, n, &group_list, g_list)
+		__group_foreach_element_post(g, &g->g_elements,
+					     &element_check_if_dead, NULL);
 }
 
 struct group_hdr *group_lookup_hdr(const char *name)
