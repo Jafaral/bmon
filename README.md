@@ -50,6 +50,19 @@ yum install bmon
 dnf install bmon
 ```
 
+## openSUSE Installation
+
+```
+git clone https://github.com/Jafaral/bmon.git
+cd bmon
+zypper install gcc make autoconf automake libtool pkg-config libconfuse-devel libnl3-devel ncurses-devel
+./autogen.sh
+./configure
+make
+make install
+bmon
+```
+
 ## OSX Installation
 
 ### Brew
