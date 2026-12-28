@@ -184,16 +184,15 @@ struct element_group *group_lookup(const char *name, int flags)
 static void group_free(struct element_group *g)
 {
 	struct element *e, *n;
-	struct element_group *next;
-
-	if (current_group == g) {
-		next = group_select_next();
-		if (!next || next == g)
-			current_group = NULL;
-	}
 
 	list_for_each_entry_safe(e, n, &g->g_elements, e_list)
 		element_free(e);
+
+	list_del(&g->g_list);
+
+	/* element_free() may have moved the selection back to this group */
+	if (current_group == g)
+		current_group = NULL;
 
 	xfree(g);
 }

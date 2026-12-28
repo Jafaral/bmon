@@ -167,7 +167,8 @@ jobs:
         run: ./src/bmon -o 'ascii:quitafter=1'
 
   Alpine:
-    runs-on: ubuntu-latest
+    # setup-alpine needs sudo -E, which Ubuntu 26.04 (sudo-rs) ignores.
+    runs-on: ubuntu-24.04
     name: Alpine ${{ matrix.platform.arch }}
     timeout-minutes: 60
     strategy:

@@ -223,7 +223,7 @@ static int parse_args_post(int argc, char *argv[])
 				break;
 
 			case 'L':
-				cfg_setint(cfg, "lifetime", strtoul(optarg, NULL, 0));
+				cfg_setfloat(cfg, "lifetime", strtod(optarg, NULL));
 				break;
 
 			case 'f':
